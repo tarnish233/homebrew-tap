@@ -4,8 +4,9 @@ class GitpicCli < Formula
   license "MIT"
 
   livecheck do
-    url :stable
-    strategy :github_latest
+    url "https://github.com/tarnish233/gitpic/releases/latest"
+    regex(%r{/tarnish233/gitpic/releases/tag/v(\d+\.\d+\.\d+)\z}i)
+    strategy :header_match
   end
 
   on_macos do
