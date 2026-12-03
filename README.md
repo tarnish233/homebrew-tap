@@ -1,6 +1,6 @@
 # homebrew-tap
 
-个人 Homebrew tap，目前提供 Skill Studio 的 macOS Cask。
+个人 Homebrew tap，提供 GitPic CLI 的 Formula 和 Skill Studio 的 macOS Cask。
 
 ## Skill Studio
 
@@ -41,44 +41,30 @@ gh workflow run update-homebrew.yml --repo tarnish233/skill-studio
 
 `brew livecheck --cask tarnish233/tap/skill-studio` 仍可用于手动检查版本。
 
-## 历史下架：GitPic
+## GitPic CLI
 
-`gitpic` 的 cask 与 `gitpic_cli` 的 formula 都已于 2026-09 移除，随之下线的还有每六小时同步
-Release 的 `update-gitpic.yml`。原因是上游 [gitpic](https://github.com/tarnish233/gitpic) 从
-0.21.0 起只保留一条分发路径：下载 DMG 安装，之后由 app 自己更新。维护 Homebrew 这一条并行路径要
-求 app 判断「这个 bundle 是不是 brew 装的」并在是的时候拒绝自更新，那套判断的成本超过了它买到的
-东西。
-
-如果不再需要 GitPic 的旧 Homebrew 安装，可执行：
+适合只需要 `gitpic` 命令的用户，例如在 Obsidian 中连接 GitPic。无需 GitPic.app、Rust 或 Cargo：
 
 ```bash
-brew uninstall --cask gitpic      # 如果装的是 App（会同时删掉 /Applications/GitPic.app）
-brew uninstall gitpic_cli         # 如果装的是命令行
-# 仅在不再使用本 tap 的任何软件时，执行 brew untap tarnish233/tap
+brew install tarnish233/tap/gitpic_cli
+gitpic --version
 ```
 
-⚠️ `brew uninstall --cask gitpic` **会删掉 `/Applications/GitPic.app`**，所以想继续用 App 的话
-先把 DMG 下好再执行。
+如果 Homebrew 首次安装提示 formula 未受信任，确认 [公式内容](Formula/gitpic_cli.rb) 后执行 `brew trust --formula tarnish233/tap/gitpic_cli`，再重试安装。不需要信任整个 tap。如果已添加过 tap 但提示找不到 formula，先运行 `brew update`。
 
-## 之后从哪里拿
+支持 macOS（Apple Silicon、Intel）和 Linux x86_64（发行包需要 glibc 2.39+）。Formula 使用 [GitPic 官方 Release](https://github.com/tarnish233/gitpic/releases) 的预编译包，Homebrew 核对对应的 SHA-256 后安装 `gitpic` 及 bash、zsh、fish 补全。
 
-- **App**：从 [Releases](https://github.com/tarnish233/gitpic/releases) 下
-  `GitPic-<版本>-macos-arm64.dmg`，拖进 Applications，然后**必须**解除隔离，否则打不开
-  —— 这一步以前是 cask 的 `preflight` 悄悄替你做的：
+更新与卸载：
 
-  ```bash
-  xattr -dr com.apple.quarantine /Applications/GitPic.app
-  ```
+```bash
+brew update
+brew upgrade tarnish233/tap/gitpic_cli
+brew uninstall tarnish233/tap/gitpic_cli # 如不再使用此 CLI；保留 GitPic 配置和历史
+```
 
-  之后的更新走 app 内的「检查更新」，它自己核对 SHA-256 并处理隔离属性。
+**GitPic.app 的旧 cask 没有恢复。** App 仍从官方发布页下载 DMG、在 App 内更新；已经在用 App 内置 CLI 的用户无需再装一份。如果安装了多份，可用 `command -v gitpic` 确认终端当前用的路径，或在 Obsidian 中明确选择所需的可执行文件。
 
-- **终端命令 `gitpic`**：装了 App 的话，设置 ▸ 通用 ▸ 命令行 ▸「安装命令行工具」会把 App 内嵌的那份
-  软链到 `~/.local/bin/gitpic` 并装好 bash、zsh、fish 三份补全 —— 和 cask 当年一样是软链而非复制，
-  所以升 App 就是升命令。不装 App（Linux / Intel / CI）就从 Releases 下对应平台的压缩包，或者
-  `cargo install --git https://github.com/tarnish233/gitpic`。
-
-退役前最后发布的版本是 0.20.12（cask 与 formula 都是）。两个文件的完整内容仍在本仓库的 git 历史里，
-`git log -- Casks/gitpic.rb Formula/gitpic_cli.rb` 可以取回。
+维护：`brew livecheck tarnish233/tap/gitpic_cli` 可检查上游正式版本。发新版后，更新 `Formula/gitpic_cli.rb` 里三个资产的版本标签和各自的 SHA-256；未恢复旧的自动同步工作流。
 
 ## 已下架
 
