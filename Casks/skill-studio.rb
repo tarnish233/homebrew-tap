@@ -1,6 +1,6 @@
 cask "skill-studio" do
-  version "0.6.21"
-  sha256 "1287ae1152b5e5cf3f3a4a51a31f237b0d649e97c090120a1f01d4704018e84d"
+  version "0.6.22"
+  sha256 "154579126d6e34784c69038d03d9a121c8f6d64b55224583794124eb29acb738"
 
   url "https://github.com/tarnish233/skill-studio/releases/download/v#{version}/Skill.Studio_#{version}_aarch64.dmg"
   name "Skill Studio"
