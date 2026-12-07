@@ -91,7 +91,19 @@ brew uninstall tarnish233/tap/paper2obs
 
 [项目主页与使用说明](https://github.com/tarnish233/paper2obs) · [下载与更新日志](https://github.com/tarnish233/paper2obs/releases)
 
-维护：发新版后更新 `Formula/paper2obs.rb` 里的版本标签和 SHA-256；`brew livecheck tarnish233/tap/paper2obs` 可检查上游正式版本。
+### 自动同步版本
+
+paper2obs 的 Release 发布成功后，会自动触发其仓库的 `Update Homebrew tap` 工作流：读取最新正式版、确认 `paper2obs-<版本>-macos-arm64.tar.gz` 已上传、下载并核对 SHA-256，然后提交并推送本仓库的 Formula 更新。草稿、预发布和旧版本不会覆盖当前 Formula。
+
+跨仓库推送使用仅对本 tap 有写权限的部署密钥（`paper2obs release updater`），私钥保存在 paper2obs 仓库的 `HOMEBREW_TAP_DEPLOY_KEY` Actions secret 中。
+
+自动同步失败后，可以在 **paper2obs 仓库** Actions → Update Homebrew tap → Run workflow 重试，或执行：
+
+```bash
+gh workflow run update-homebrew.yml --repo tarnish233/paper2obs
+```
+
+仍然可以手工更新 `Formula/paper2obs.rb` 里的版本标签和 SHA-256；`brew livecheck tarnish233/tap/paper2obs` 可检查上游正式版本。
 
 ## 已下架
 
