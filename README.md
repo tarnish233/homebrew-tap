@@ -1,6 +1,6 @@
 # homebrew-tap
 
-个人 Homebrew tap，提供 GitPic CLI 的 Formula 和 Skill Studio 的 macOS Cask。
+个人 Homebrew tap，提供 paper2obs 与 GitPic CLI 的 Formula，以及 Skill Studio 的 macOS Cask。
 
 ## Skill Studio
 
@@ -65,6 +65,33 @@ brew uninstall tarnish233/tap/gitpic_cli # 如不再使用此 CLI；保留 GitPi
 **GitPic.app 的旧 cask 没有恢复。** App 仍从官方发布页下载 DMG、在 App 内更新；已经在用 App 内置 CLI 的用户无需再装一份。如果安装了多份，可用 `command -v gitpic` 确认终端当前用的路径，或在 Obsidian 中明确选择所需的可执行文件。
 
 维护：`brew livecheck tarnish233/tap/gitpic_cli` 可检查上游正式版本。发新版后，更新 `Formula/gitpic_cli.rb` 里三个资产的版本标签和各自的 SHA-256；未恢复旧的自动同步工作流。
+
+## paper2obs
+
+把 arXiv 论文或本地 PDF 转成 Obsidian 逐段左英右中的双语笔记。发布包自带 Python 与 PDF 依赖，不需要预装 Python 或 uv。
+
+```bash
+brew install tarnish233/tap/paper2obs
+paper2obs --version
+```
+
+目前只提供 macOS Apple Silicon 发布包；Intel Mac 与 Linux 会在安装时被 Homebrew 明确拒绝。Formula 下载 [paper2obs 官方 Release](https://github.com/tarnish233/paper2obs/releases) 的预编译包，核对 SHA-256 后把整个 `app/` 目录装进 `libexec`，并在 `bin/paper2obs` 生成包装脚本，因此升级和卸载都由 Homebrew 管理。
+
+随包的 Agent Skill 位于 `$(brew --prefix paper2obs)/libexec/skills/paper2obs/SKILL.md`；Obsidian 左右对照样式可用 `paper2obs css > paper2obs-columns.css` 导出。
+
+如果 Homebrew 首次安装提示 formula 未受信任，确认 [公式内容](Formula/paper2obs.rb) 后执行 `brew trust --formula tarnish233/tap/paper2obs`，再重试安装。不需要信任整个 tap。
+
+更新与卸载：
+
+```bash
+brew update
+brew upgrade tarnish233/tap/paper2obs
+brew uninstall tarnish233/tap/paper2obs
+```
+
+[项目主页与使用说明](https://github.com/tarnish233/paper2obs) · [下载与更新日志](https://github.com/tarnish233/paper2obs/releases)
+
+维护：发新版后更新 `Formula/paper2obs.rb` 里的版本标签和 SHA-256；`brew livecheck tarnish233/tap/paper2obs` 可检查上游正式版本。
 
 ## 已下架
 
