@@ -1,8 +1,8 @@
 class Paper2obs < Formula
   desc "Turn arXiv papers and local PDFs into paragraph-aligned bilingual Obsidian notes"
   homepage "https://github.com/tarnish233/paper2obs"
-  url "https://github.com/tarnish233/paper2obs/releases/download/v0.1.0/paper2obs-0.1.0-macos-arm64.tar.gz"
-  sha256 "e0c70aeab280646cb71ff0e311c13b60f43e131205e74d337d18586bb1b2b2d9"
+  url "https://github.com/tarnish233/paper2obs/releases/download/v0.2.0/paper2obs-0.2.0-macos-arm64.tar.gz"
+  sha256 "f4f2e1201590ea1198aeff07fcab2808f33ad16c70de9a7f7bbd38eb52442c90"
   license "AGPL-3.0-only"
 
   livecheck do
